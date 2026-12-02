@@ -383,12 +383,12 @@ function resize() {
   camera.aspect = W / H; camera.updateProjectionMatrix();
   narrow = W < 760;
   const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const needH = narrow ? 8.0 : 7.7, needW = narrow ? 4.8 : 7.5;
+  const needH = narrow ? 8.0 : 7.7, needW = narrow ? 5.3 : 7.5;
   camDist = Math.max((needH / 2) / tanV, (needW / 2) / (tanV * camera.aspect));
   // object sits right of centre on wide screens, lower-centre on narrow ones
   const visW = 2 * camDist * tanV * camera.aspect;
   world.position.set(narrow ? 0 : visW * 0.13, narrow ? -0.55 : 0, 0);
-  target.set(0, 0.75 + world.position.y, 0);
+  target.set(0, 0.75 + world.position.y + (narrow ? 1.25 : 0), 0); // on phones the object sits lower, under the headline and motto
   callouts.forEach(c => { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; });
 }
 

@@ -12,23 +12,10 @@
   const item = x => Array.isArray(x) ? lk(x[0] + ' ↗', x[1]) : esc(x);
 
   // ---- hero text, motto and the key numbers
-  $('#urdu-name').textContent = D.urdu;
   $('#blurb').textContent = D.blurb;
   const [q1, qem, q2, qby] = D.quote;
-  $('#motto-text').innerHTML = `“${esc(q1)}<em>${esc(qem)}</em>${esc(q2)}”`;
+  $('#motto-text').innerHTML = esc(q1).replace('others ', 'others<br>') + `<em>${esc(qem)}</em>${esc(q2)}`;
   $('#motto-by').textContent = qby;
-  $('#keydata').innerHTML = D.keyData.map(([v, l]) => `<div class="kd reveal"><dd>0</dd><dt>${esc(l)}</dt></div>`).join('');
-  const kd = $('#keydata');
-  const runCount = () => {
-    const dds = [...kd.querySelectorAll('dd')], t0 = performance.now();
-    (function count(now) {
-      const p = reduce ? 1 : Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
-      dds.forEach((dd, i) => { dd.textContent = fmt(D.keyData[i][0] * e); });
-      if (p < 1) requestAnimationFrame(count);
-    })(t0);
-  };
-  if (reduce || !('IntersectionObserver' in window)) runCount();
-  else { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { runCount(); o.disconnect(); } }, { threshold: 0.3 }); o.observe(kd); }
 
   // ---- glass nav: menu toggle on phones, frosted state once the page scrolls
   const nav = $('.glass-nav'), tog = $('.nav-toggle');
