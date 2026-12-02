@@ -131,8 +131,7 @@
         <a class="contact-mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>
         <div class="contact-links">${D.links.map(([l, u]) => `<a href="${esc(u)}"${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>
       </div>
-    </div>
-    <p class="k foot-line">© ${new Date().getFullYear()} ${esc(D.name)} · BUILT BY HAND · THREE.JS + VANILLA JS</p>`;
+    </div>`;
 
   // ---- reveal on scroll (bars grow when their card enters)
   const els = document.querySelectorAll('.reveal');

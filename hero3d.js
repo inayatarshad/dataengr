@@ -388,7 +388,7 @@ function resize() {
   // object sits right of centre on wide screens, lower-centre on narrow ones
   const visW = 2 * camDist * tanV * camera.aspect;
   world.position.set(narrow ? 0 : visW * 0.13, narrow ? -0.55 : 0, 0);
-  target.set(0, 0.75 + world.position.y + (narrow ? 1.25 : 0), 0); // on phones the object sits lower, under the headline and motto
+  target.set(0, 0.75 + world.position.y + (narrow ? 0.6 : 0), 0); // on phones the object sits lower, under the headline and motto
   callouts.forEach(c => { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; });
 }
 

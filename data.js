@@ -9,8 +9,7 @@ window.PORTFOLIO = {
     ["EMAIL", "mailto:enayyat156@gmail.com"],
     ["LINKEDIN", "https://www.linkedin.com/in/inayat-arshad/"],
     ["RESEARCHGATE", "https://www.researchgate.net/profile/Inayat-Arshad"],
-    ["GITHUB", "https://github.com/inayatarshad"],
-    ["NLP PORTFOLIO", "https://inayatarshad.github.io"]
+    ["GITHUB", "https://github.com/inayatarshad"]
   ],
   urdu: "عنایت ارشد",
   quote: ["In God we trust; all others must ", "bring data", ".", "W. Edwards Deming"],
