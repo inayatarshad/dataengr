@@ -14,15 +14,52 @@
   // ---- hero text, motto and the key numbers
   $('#blurb').textContent = D.blurb;
   const [q1, qem, q2, qby] = D.quote;
-  $('#motto-text').innerHTML = esc(q1).replace('others ', 'others<br>') + `<em>${esc(qem)}</em>${esc(q2)}`;
+  $('#motto-text').innerHTML = `“${esc(q1)}<em>${esc(qem)}</em>${esc(q2)}”`;
   $('#motto-by').textContent = qby;
 
   // ---- glass nav: menu toggle on phones, frosted state once the page scrolls
   const nav = $('.glass-nav'), tog = $('.nav-toggle');
   tog.addEventListener('click', () => { const open = nav.classList.toggle('open'); tog.setAttribute('aria-expanded', open); });
   nav.addEventListener('click', e => { if (e.target.closest('.nav-links a')) { nav.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); } });
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 24);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* liquid glass (same technique as the NLP portfolio): a lens map drawn to the nav's exact size.
+     Red and green store how far, left/right and up/down, to look for the pixel shown (128 = straight
+     through). Only a band along the rounded rim bends, strongest at the very edge, always inward. */
+  {
+    const feImg = document.getElementById('nav-map');
+    const chromium = /Chrome\//.test(navigator.userAgent) && !/Firefox\//.test(navigator.userAgent);
+    if (feImg && chromium && CSS.supports('backdrop-filter', 'url(#nav-refract)')) {
+      const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+      let lastW = 0, lastH = 0;
+      const draw = () => {
+        const w = Math.round(nav.offsetWidth), h = Math.round(nav.offsetHeight);
+        if (!w || !h || (w === lastW && h === lastH)) return;
+        lastW = w; lastH = h; cv.width = w; cv.height = h;
+        const img = cx.createImageData(w, h), d = img.data;
+        const r = Math.min(h / 2, parseFloat(getComputedStyle(nav).borderTopLeftRadius) || h / 2), band = Math.min(20, r);
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const qx = Math.min(Math.max(x + .5, r), w - r), qy = Math.min(Math.max(y + .5, r), h - r);
+          let vx = qx - (x + .5), vy = qy - (y + .5);
+          const len = Math.hypot(vx, vy);
+          let fx = 128, fy = 128;
+          if (len > 0) {
+            const edge = r - len;
+            if (edge < band) { const t = 1 - Math.max(0, edge) / band, m = t * t; vx /= len; vy /= len; fx = 128 + vx * m * 127; fy = 128 + vy * m * 127; }
+          } else {
+            const top = y + .5, bot = h - (y + .5), e = Math.min(top, bot);
+            if (e < band) { const t = 1 - e / band; fy = 128 + (top < bot ? 1 : -1) * t * t * 127; }
+          }
+          const i = (y * w + x) * 4; d[i] = fx; d[i + 1] = fy; d[i + 2] = 128; d[i + 3] = 255;
+        }
+        cx.putImageData(img, 0, 0);
+        feImg.setAttribute('width', w); feImg.setAttribute('height', h);
+        feImg.setAttribute('href', cv.toDataURL());
+      };
+      draw(); nav.classList.add('liquid');
+      if ('ResizeObserver' in window) new ResizeObserver(draw).observe(nav); else addEventListener('resize', draw);
+      if (document.fonts) document.fonts.ready.then(() => { lastW = 0; draw(); });
+    }
+  }
 
   // ---- small charts built from real numbers
   function viz(v) {

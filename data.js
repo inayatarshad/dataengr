@@ -3,7 +3,7 @@ window.PORTFOLIO = {
   name: "INAYAT ARSHAD",
   lab: "DATA LAB",
   subtitle: "DATA SYSTEMS FOR LANGUAGES AI LEAVES BEHIND",
-  blurb: "I build datasets and data systems for languages that AI tends to leave behind: annotated corpora, linked-data models and search pipelines over 16,000+ research papers.",
+  blurb: "I build datasets and data systems for languages that AI tends to leave behind.",
   email: "enayyat156@gmail.com",
   links: [
     ["EMAIL", "mailto:enayyat156@gmail.com"],
