@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inayat Arshad · Data Lab</title>
+<meta name="description" content="Inayat Arshad — data engineering and AI for low-resource languages: datasets, linked data, retrieval pipelines and models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=IM+Fell+Double+Pica:ital@0;1&family=IM+Fell+English+SC&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="library.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><strong id="brand-name"></strong><span id="brand-sub"></span></div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<section class="hero hero3d" aria-label="A data pipeline drawn as a floating object: sources, data lake, transform, knowledge, model">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="callouts"></div>
+  <div class="hero-type">
+    <span class="k">INAYAT ARSHAD · DATA ENGINEERING &amp; AI</span>
+    <h1>DATA,<br>BY DESIGN.</h1>
+    <p id="blurb"></p>
+  </div>
+  <dl class="hero-spec" id="hero-spec"></dl>
+</section>
+
+<main id="content"></main>
+
+<footer id="contact" class="contact"></footer>
+
+<!-- ============ library room (opens over the page) ============ -->
+<div class="library" id="library" hidden role="dialog" aria-modal="true" aria-labelledby="lib-title">
+  <div class="lib-inner">
+    <header class="lib-head">
+      <button class="lib-back" id="lib-back" type="button">&larr; Back to the portfolio</button>
+      <div class="lib-titles">
+        <p class="lib-eyebrow">Ex libris &middot; Inayat Arshad</p>
+        <h2 class="lib-title" id="lib-title">My Library</h2>
+        <p class="lib-sub" id="lib-sub">Books I have read</p>
+      </div>
+    </header>
+    <div class="shelf" id="shelf"></div>
+    <p class="lib-hint">Choose a book to take it down from the shelf.</p>
+  </div>
+  <div class="reader" id="reader" hidden>
+    <button class="rd-close" id="rd-close" type="button" aria-label="Put the book back">&times;</button>
+    <div class="tome" id="tome">
+      <div class="pg pg-r" id="pg-r"></div>
+      <div class="cover"><div class="face front" id="cv-front"></div><div class="face back" id="cv-back"></div></div>
+    </div>
+    <div class="rd-nav"><button id="rd-prev" type="button">&lsaquo; Previous</button><span id="rd-count"></span><button id="rd-next" type="button">Next &rsaquo;</button></div>
+  </div>
+</div>
+
+<script src="data.js?v=12"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="hero3d.js?v=12"></script>
+<script src="content.js?v=2"></script>
+<script src="library.js?v=1"></script>
+</body>
+</html>
