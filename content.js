@@ -129,7 +129,6 @@
 
   const B = D.beyond, list = (title, items) => `<div class="bx reveal"><p class="k">${title}</p><ul>${items}</ul></div>`;
   const beyond = `<div class="beyond">
-    ${list('WRITING', B.writing.map(([t, w, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a><span class="k"> ${esc(w)}</span></li>`).join(''))}
     ${list('CONFERENCES & INTERNATIONAL', B.events.map(e => `<li>${item(e)}</li>`).join(''))}
     ${list('AWARDS', B.awards.map(e => `<li>${esc(e)}</li>`).join(''))}
     ${list('LANGUAGES', B.languages.map(([l, v]) => `<li><span>${esc(l)}</span><span class="k"> ${esc(v)}</span></li>`).join(''))}
@@ -150,20 +149,30 @@
       <div class="mini-shelf" id="mini-shelf" aria-label="Books in my library"></div>
     </article>`;
 
+  const writing = `
+    <p class="writing-intro">I write for <b>Paradigm Shift</b>, explaining AI to general readers.</p>
+    <div class="articles">${B.writing.map(([t, w, u], i) => `
+      <a class="article reveal" href="${esc(u)}" target="_blank" rel="noopener">
+        <span class="art-top"><span class="art-n">${String(i + 1).padStart(2, '0')}</span><span class="art-pub">${esc(w)}</span></span>
+        <h3>${esc(t)}</h3>
+        <span class="art-read">Read the article <i>↗</i></span>
+      </a>`).join('')}</div>`;
+
   $('#content').innerHTML =
     section('work', '§01', 'Selected work', '8 PROJECTS · REAL NUMBERS', `<div class="cards">${projects}</div>`) +
     section('research', '§02', 'Research', '1 PUBLISHED · 1 PRESENTED · 2 UNDER REVIEW', `<ol class="pubs">${pubs}</ol>`) +
-    section('experience', '§03', 'Experience', 'INDUSTRY · RESEARCH · TEACHING', `<ol class="jobs">${exp}</ol>`) +
-    section('education', '§04', 'Education', 'PIEAS · ISLAMABAD', edu) +
-    section('toolkit', '§05', 'Toolkit', 'WHAT I BUILD WITH', skills) +
-    section('beyond', '§06', 'Beyond the code', 'WRITING · TRAVEL · SERVICE', beyond) +
-    section('reading-sec', '§07', 'Library', '24 BOOKS · PLATO TO PRESSFIELD', reading);
+    section('writing', '§03', 'Writing', 'PARADIGM SHIFT · SCIENTIA', writing) +
+    section('experience', '§04', 'Experience', 'INDUSTRY · RESEARCH · TEACHING', `<ol class="jobs">${exp}</ol>`) +
+    section('education', '§05', 'Education', 'PIEAS · ISLAMABAD', edu) +
+    section('toolkit', '§06', 'Toolkit', 'WHAT I BUILD WITH', skills) +
+    section('beyond', '§07', 'Beyond the code', 'TRAVEL · AWARDS · SERVICE', beyond) +
+    section('reading-sec', '§08', 'Library', '24 BOOKS · PLATO TO PRESSFIELD', reading);
 
   $('#contact').innerHTML = `
     <div class="contact-grid">
       <figure class="portrait reveal"><img src="assets/portrait.jpg" alt="Inayat Arshad" width="700" height="900" loading="lazy"><figcaption class="k">INAYAT ARSHAD · ISLAMABAD</figcaption></figure>
       <div class="contact-copy">
-        <p class="k">§08 · CONTACT</p>
+        <p class="k">§09 · CONTACT</p>
         <h2>Let's build data infrastructure that leaves no language behind.</h2>
         <a class="contact-mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>
         <div class="contact-links">${D.links.map(([l, u]) => `<a href="${esc(u)}"${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>

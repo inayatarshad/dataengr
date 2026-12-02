@@ -388,3 +388,20 @@ html{scroll-behavior:smooth}
   .motto .motto-q blockquote{font-size:1.45rem}
   .motto .motto-q figcaption{font-size:10px;margin-top:0}
 }
+
+/* ---------- writing ---------- */
+.writing-intro{font-family:"Inter Tight",system-ui,sans-serif;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.01em;margin:0 0 22px;color:var(--ink)}
+.writing-intro b{color:var(--accent);font-weight:600}
+.articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:56px}
+.article{display:flex;flex-direction:column;gap:18px;min-height:250px;padding:18px 20px;border:1px solid var(--ink);background:var(--paper);
+  color:var(--ink);text-decoration:none;transition:box-shadow .3s,transform .3s,opacity .7s ease}
+.article:hover,.article:focus-visible{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px);outline:none}
+.art-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--soft);padding-bottom:8px}
+.art-n{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:22px}
+.art-pub{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.article h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:clamp(21px,1.9vw,27px);line-height:1.15;letter-spacing:-.025em}
+.art-read{margin-top:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.art-read i{display:inline-block;font-style:normal;transition:transform .3s}
+.article:hover .art-read{color:var(--accent)}
+.article:hover .art-read i{transform:translate(3px,-3px)}
+@media (max-width:900px){.articles{grid-template-columns:minmax(0,1fr)}.article{min-height:0}}

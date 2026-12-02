@@ -139,9 +139,9 @@ window.PORTFOLIO = {
 
   beyond: {
     writing: [
+      ["An AI Did That: REA and the October 2026 Reverse-Engineering Wave", "Paradigm Shift", "https://www.paradigmshift.com.pk/rea/"],
       ["From Archives to Training Sets: The Real Cost of the Destruction of Books", "Paradigm Shift", "https://www.paradigmshift.com.pk/destruction-of-books/"],
-      ["Why Synthetic Urdu Speech Needs a Reality Check", "Scientia", "https://scientiamag.org/why-synthetic-urdu-speech-needs-a-reality-check/"],
-      ["An AI Did That: REA and the October 2026 Reverse-Engineering Wave", "Paradigm Shift", "https://www.paradigmshift.com.pk/rea/"]
+      ["Why Synthetic Urdu Speech Needs a Reality Check", "Scientia", "https://scientiamag.org/why-synthetic-urdu-speech-needs-a-reality-check/"]
     ],
     events: ["Junction 2026 · Espoo, Finland", "ICAAD 2026 · Selçuk University, Türkiye", "ICET 2025 · 20th IEEE Conference, Peshawar", ["KAUST workshop · Distributed Training of Large Models", "https://drive.google.com/file/d/1dckIjxXmMefYCFTgO3BKWAiMXGvmjSFC/view?usp=sharing"], ["KAIST EE Visit Camp · fully sponsored, Daejeon", "https://drive.google.com/file/d/18vZL2Df6LXk1tbuNV9kqdGcNr0nj5OFl/view?usp=sharing"]],
     awards: ["National Talent Recognition Award, Prime Minister's House", "Ranked 7th nationwide · ICAP Outstanding Performance", "Gold Medal, SSC", "Certificate of Appreciation, AI Community of Pakistan"],
