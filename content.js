@@ -7,18 +7,35 @@
   const fmt = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ext = href => href.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
 
-  // ---- header + hero text
-  $('#brand-name').textContent = `${D.name} / ${D.lab}`;
-  $('#brand-sub').textContent = D.subtitle;
+  // a link, or plain text when there is no url
+  const lk = (text, url, cls = '') => url ? `<a class="${cls}" href="${esc(url)}"${ext(url)}>${esc(text)}</a>` : esc(text);
+  const item = x => Array.isArray(x) ? lk(x[0] + ' ↗', x[1]) : esc(x);
+
+  // ---- hero text, motto and the key numbers
+  $('#urdu-name').textContent = D.urdu;
   $('#blurb').textContent = D.blurb;
-  $('#stats').innerHTML = D.stats.map(([k]) => `<div><dt>${esc(k)}</dt><dd>0</dd></div>`).join('');
-  $('#hero-spec').innerHTML = D.heroSpec.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  const dds = [...document.querySelectorAll('#stats dd')], t0 = performance.now();
-  (function count(now) {
-    const p = reduce ? 1 : Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
-    dds.forEach((dd, i) => { const [, v, d = 0] = D.stats[i]; dd.textContent = fmt(v * e, d); });
-    if (p < 1) requestAnimationFrame(count);
-  })(t0);
+  const [q1, qem, q2, qby] = D.quote;
+  $('#motto-text').innerHTML = `“${esc(q1)}<em>${esc(qem)}</em>${esc(q2)}”`;
+  $('#motto-by').textContent = qby;
+  $('#keydata').innerHTML = D.keyData.map(([v, l]) => `<div class="kd reveal"><dd>0</dd><dt>${esc(l)}</dt></div>`).join('');
+  const kd = $('#keydata');
+  const runCount = () => {
+    const dds = [...kd.querySelectorAll('dd')], t0 = performance.now();
+    (function count(now) {
+      const p = reduce ? 1 : Math.min(1, (now - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
+      dds.forEach((dd, i) => { dd.textContent = fmt(D.keyData[i][0] * e); });
+      if (p < 1) requestAnimationFrame(count);
+    })(t0);
+  };
+  if (reduce || !('IntersectionObserver' in window)) runCount();
+  else { const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { runCount(); o.disconnect(); } }, { threshold: 0.3 }); o.observe(kd); }
+
+  // ---- glass nav: menu toggle on phones, frosted state once the page scrolls
+  const nav = $('.glass-nav'), tog = $('.nav-toggle');
+  tog.addEventListener('click', () => { const open = nav.classList.toggle('open'); tog.setAttribute('aria-expanded', open); });
+  nav.addEventListener('click', e => { if (e.target.closest('.nav-links a')) { nav.classList.remove('open'); tog.setAttribute('aria-expanded', 'false'); } });
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   // ---- small charts built from real numbers
   function viz(v) {
@@ -52,21 +69,21 @@
       <p class="desc">${esc(p.desc)}</p>
       <footer class="card-foot">
         <span class="chips">${p.stack.map(s => `<span>${esc(s)}</span>`).join('')}</span>
-        ${p.link ? `<a href="${esc(p.link[1])}"${ext(p.link[1])}>${esc(p.link[0])} ↗</a>` : '<span class="k">INDUSTRY WORK</span>'}
+        <span class="card-links">${p.links ? p.links.map(([t, u]) => lk(t + ' ↗', u)).join('') : '<span class="k">INDUSTRY WORK</span>'}</span>
       </footer>
     </article>`).join('');
 
   const pubs = D.publications.map(p => `
     <li class="pub reveal">
       <span class="pid">${esc(p.id)}</span>
-      <div><p class="ptitle">${esc(p.title)}</p><p class="k">${esc(p.authors)} · ${esc(p.venue)}</p></div>
+      <div><p class="ptitle">${lk(p.title, p.link)}</p><p class="k">${esc(p.authors)} · ${esc(p.venue)}${p.code ? ` · ${lk('CODE ↗', p.code)}` : ''}</p></div>
       <span class="status s-${p.status.split(' ')[0].toLowerCase()}">${esc(p.status)}</span>
     </li>`).join('');
 
   const exp = D.experience.map(e => `
     <li class="job reveal">
       <span class="when">${esc(e.when)}</span>
-      <div><p class="role">${esc(e.role)}</p><p class="org">${esc(e.org)}</p>
+      <div><p class="role">${esc(e.role)}</p><p class="org">${lk(e.org, e.url)}</p>
       <ul>${e.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
     </li>`).join('');
 
@@ -76,7 +93,7 @@
       <div class="edu-main">
         <p class="k">${esc(E.when)}</p>
         <h3>${esc(E.degree)}</h3>
-        <p class="org">${esc(E.school)}</p>
+        <p class="org">${lk(E.school, E.url)}</p>
         <p class="grade">${esc(E.grade)}</p>
         <p class="thesis"><span class="k">THESIS</span>${esc(E.thesis)}</p>
       </div>
@@ -89,10 +106,10 @@
   const B = D.beyond, list = (title, items) => `<div class="bx reveal"><p class="k">${title}</p><ul>${items}</ul></div>`;
   const beyond = `<div class="beyond">
     ${list('WRITING', B.writing.map(([t, w, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a><span class="k"> ${esc(w)}</span></li>`).join(''))}
-    ${list('CONFERENCES & INTERNATIONAL', B.events.map(e => `<li>${esc(e)}</li>`).join(''))}
+    ${list('CONFERENCES & INTERNATIONAL', B.events.map(e => `<li>${item(e)}</li>`).join(''))}
     ${list('AWARDS', B.awards.map(e => `<li>${esc(e)}</li>`).join(''))}
     ${list('LANGUAGES', B.languages.map(([l, v]) => `<li><span>${esc(l)}</span><span class="k"> ${esc(v)}</span></li>`).join(''))}
-    ${list('CERTIFICATIONS', B.certs.map(e => `<li>${esc(e)}</li>`).join(''))}
+    ${list('CERTIFICATIONS', B.certs.map(e => `<li>${item(e)}</li>`).join(''))}
     ${list('VOLUNTEERING', B.volunteering.map(e => `<li>${esc(e)}</li>`).join(''))}
   </div>`;
 
@@ -119,9 +136,15 @@
     section('reading-sec', '§07', 'Library', '24 BOOKS · PLATO TO PRESSFIELD', reading);
 
   $('#contact').innerHTML = `
-    <p class="k">§08 · CONTACT</p>
-    <h2>Let's build data infrastructure that leaves no language behind.</h2>
-    <div class="contact-links">${D.links.map(([l, u]) => `<a href="${esc(u)}"${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>
+    <div class="contact-grid">
+      <figure class="portrait reveal"><img src="assets/portrait.jpg" alt="Inayat Arshad" width="700" height="900" loading="lazy"><figcaption class="k">INAYAT ARSHAD · ISLAMABAD</figcaption></figure>
+      <div class="contact-copy">
+        <p class="k">§08 · CONTACT</p>
+        <h2>Let's build data infrastructure that leaves no language behind.</h2>
+        <a class="contact-mail" href="mailto:${esc(D.email)}">${esc(D.email)}</a>
+        <div class="contact-links">${D.links.map(([l, u]) => `<a href="${esc(u)}"${ext(u)}>${esc(l)} ↗</a>`).join('')}</div>
+      </div>
+    </div>
     <p class="k foot-line">© ${new Date().getFullYear()} ${esc(D.name)} · BUILT BY HAND · THREE.JS + VANILLA JS</p>`;
 
   // ---- reveal on scroll (bars grow when their card enters)

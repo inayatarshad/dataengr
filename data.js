@@ -6,13 +6,23 @@ window.PORTFOLIO = {
   blurb: "I build datasets and data systems for languages that AI tends to leave behind: annotated corpora, linked-data models and search pipelines over 16,000+ research papers.",
   email: "enayyat156@gmail.com",
   links: [
-    ["GITHUB", "https://github.com/inayatarshad"],
     ["EMAIL", "mailto:enayyat156@gmail.com"],
-    ["WEBSITE", "https://inayatarshad.github.io"]
+    ["LINKEDIN", "https://www.linkedin.com/in/inayat-arshad/"],
+    ["RESEARCHGATE", "https://www.researchgate.net/profile/Inayat-Arshad"],
+    ["GITHUB", "https://github.com/inayatarshad"],
+    ["NLP PORTFOLIO", "https://inayatarshad.github.io"]
+  ],
+  urdu: "عنایت ارشد",
+  quote: ["In God we trust; all others must ", "bring data", ".", "W. Edwards Deming"],
+  // the numbers from the NLP portfolio: [value, label]
+  keyData: [
+    [14337, "Urdu samples hand-annotated for toxic span detection"],
+    [674866, "UniMorph triples benchmarked across five languages"],
+    [16612, "papers indexed across 79 languages to find research gaps"],
+    [30, "people in the applied AI department I lead at TechGIS"]
   ],
   // [label, value, decimals]
   stats: [["DATASET SAMPLES", 14337], ["PAPERS INDEXED", 16612], ["LANGUAGES TAGGED", 79], ["PUBLICATIONS", 4], ["GPA / 4.00", 3.72, 2]],
-  heroSpec: [["NOW", "Head of Applied AI, TechGIS"], ["ALSO", "AI/ML Engineer, Space Systems Ltd"], ["DEGREE", "BS CIS, PIEAS · 3.72/4.00"], ["BASED", "Islamabad, Pakistan"]],
 
   // hero layers, bottom → top; `to` scrolls to a project card
   layers: [
@@ -31,7 +41,7 @@ window.PORTFOLIO = {
       facts: ["79 languages × 26 tasks tagged", "BM25 index · 57,730 terms", "~250 ms query latency", "5-part gap-scoring model"],
       desc: "Automated ingestion that filters scholarly metadata to the papers that matter, tags each with language and task, and ranks the most under-researched language–task pairs, from Urdu and Sindhi to Welsh, Occitan and Somali. All metadata is reproducible and traceable to its source.",
       stack: ["Python", "OpenAlex", "ACL Anthology", "BM25"],
-      link: ["GITHUB", "https://github.com/inayatarshad/research-gap_engine"]
+      links: [["CODE", "https://github.com/inayatarshad/research-gap_engine"], ["LIVE DEMO", "https://research-gap-engine.vercel.app"]]
     },
     {
       id: "p-urtox", title: "URTOX + MUTEX", sub: "Urdu toxic-span corpus and model", tag: "DATASET · NLP",
@@ -40,7 +50,7 @@ window.PORTFOLIO = {
       facts: ["custom annotation protocol", "XLM-RoBERTa + CRF tagger", "explainability layer", "MUTEX-M speech: 77.1% F1"],
       desc: "Built from scratch: collected from social media, news and YouTube, with guidelines written to resolve disputes caused by code-switching, context and Urdu morphology. Extended into two speech datasets (URTOX-MM and 2,000 real recorded clips) and a text+speech model.",
       stack: ["XLM-RoBERTa", "CRF", "MMS-300M", "PyTorch"],
-      link: ["2 PAPERS UNDER REVIEW", "#research"]
+      links: [["CODE", "https://github.com/inayatarshad/toxic_span_detection_urdu"], ["LIVE DEMO", "https://toxic-span-detection-urdu.vercel.app"], ["MUTEX · ARXIV", "https://arxiv.org/abs/2603.05057"]]
     },
     {
       id: "p-linguaparity", title: "LinguaParity", sub: "Do multilingual LLMs give equal access to information?", tag: "EVALUATION PIPELINE",
@@ -49,7 +59,7 @@ window.PORTFOLIO = {
       facts: ["32 parallel information needs", "8 languages", "NLLB-200 + LaBSE alignment", "up to 4× more tokens"],
       desc: "A reproducible pipeline that retrieves live Wikipedia evidence and aligns it across languages, showing the gap starts in data availability before any model answers. Presented at ICAAD 2026 in Konya, Türkiye.",
       stack: ["Wikipedia API", "NLLB-200", "LaBSE", "LLMs"],
-      link: ["PAPER · ICAAD 2026", "#research"]
+      links: [["PAPER", "https://www.researchgate.net/publication/415532766_LinguaParity_Do_Multilingual_LLMs_Provide_Equal_Access_to_Information_Across_Languages"]]
     },
     {
       id: "p-morpholens", title: "MorphoLens", sub: "Does morphology help on unseen lemmas?", tag: "DATA AUDIT · LINKED DATA",
@@ -58,7 +68,7 @@ window.PORTFOLIO = {
       facts: ["674,866 UniMorph triples", "Urdu, Turkish, Romanian, Evenki, Chukchi", "147,558 RDF triples (OntoLex-Lemon)", "SHACL validation · SPARQL"],
       desc: "An audit showing how leaky splits inflate results for low-resource and endangered languages, then a clean republication of the Urdu paradigms as a validated, queryable linked-data lexicon.",
       stack: ["RDF", "OntoLex-Lemon", "SHACL", "SPARQL"],
-      link: ["GITHUB", "https://github.com/inayatarshad/morpholens_app"]
+      links: [["CODE", "https://github.com/inayatarshad/morpholens_app"], ["LIVE DEMO", "https://morpholens-app.vercel.app"]]
     },
     {
       id: "p-eo", title: "Earth Observation", sub: "Satellite pipelines · Space Systems Ltd", tag: "GEOSPATIAL · EDGE ML",
@@ -67,7 +77,7 @@ window.PORTFOLIO = {
       facts: ["Sentinel-1/2, Landsat-8, HLS", "60 sites across UK + Spain", "37,000+ images, leakage-free splits", "Jetson via ONNX + TensorRT"],
       desc: "Reproducible pipelines pulling multi-sensor imagery, curated into leakage-free splits. Land-use accuracy: 99.2%.",
       stack: ["Sentinel", "ConvNeXt", "ONNX", "TensorRT"],
-      link: null
+      links: [["SPACE SYSTEMS", "https://spacesystems.uk"]]
     },
     {
       id: "p-emotion", title: "Multimodal Robustness", sub: "Emotion models under corrupted inputs", tag: "BENCHMARK",
@@ -76,7 +86,7 @@ window.PORTFOLIO = {
       facts: ["14 corruption operators", "6 architectures + 4 fusion models", "CMU-MOSEI · 23K+ segments", "simulated ASR errors"],
       desc: "A reproducible corruption pipeline across speech, text and vision, showing that popular multimodal emotion models rely almost entirely on text.",
       stack: ["PyTorch", "TFN", "LMF", "MulT"],
-      link: ["GITHUB", "https://github.com/inayatarshad/Multimodal-Emotion-Recognition"]
+      links: [["CODE", "https://github.com/inayatarshad/Multimodal-Emotion-Recognition"], ["LIVE DEMO", "https://multimodal-emotion-recognition-five.vercel.app"]]
     },
     {
       id: "p-almeria", title: "Illegal-Dump Detection", sub: "Almería, Spain · PNOA aerial imagery", tag: "GEOSPATIAL · COMPUTER VISION",
@@ -85,7 +95,7 @@ window.PORTFOLIO = {
       facts: ["world's largest area of plastic greenhouses", "1,300 local image squares labelled by hand", "tile-by-tile scan of PNOA imagery", "greenhouse false alarms: 10 → 3"],
       desc: "Built an illegal-dump detection pipeline for Almería, Spain. It scans Spanish PNOA aerial imagery tile by tile, and I labelled 1,300 local image squares to retrain a ConvNeXt-Tiny classifier that tells dumps apart from the region's plastic greenhouses.",
       stack: ["PNOA", "ConvNeXt-Tiny", "Aerial imagery"],
-      link: null
+      links: null
     },
     {
       id: "p-dermiere", title: "Dermiére Clinic OS", sub: "Multi-tenant clinic data platform", tag: "DATA MODEL · PLATFORM",
@@ -94,28 +104,28 @@ window.PORTFOLIO = {
       facts: ["multi-location, multi-tenant", "role-based access control", "VYBERO voice agent writes bookings", "face data stays on-device"],
       desc: "A clinic platform whose voice agent writes bookings and call logs into the same records, while face-analysis data never leaves the patient's browser.",
       stack: ["PostgreSQL", "FastAPI", "RBAC"],
-      link: ["GITHUB", "https://github.com/inayatarshad/dermiere_asthetics"]
+      links: [["CODE", "https://github.com/inayatarshad/dermiere_asthetics"], ["VYBERO DEMO", "https://dermiere-asthetics.vercel.app/vybero"]]
     }
   ],
 
   publications: [
-    { id: "C1", status: "PUBLISHED", venue: "IEEE", title: "TRUST-X: Real-Time Explainable Decision-Making Framework for Reinforcement Learning Based UAV Control", authors: "H. Akbar, I. Arshad, et al." },
-    { id: "C2", status: "PRESENTED", venue: "ICAAD 2026 · Konya, Türkiye", title: "LinguaParity: Do Multilingual LLMs Provide Equal Access to Information Across Languages?", authors: "I. Arshad" },
-    { id: "J1", status: "UNDER REVIEW", venue: "Language Resources and Evaluation", title: "MUTEX: Multilingual Transformers and CRF for Urdu Toxic Span Detection", authors: "I. Arshad, et al." },
-    { id: "J2", status: "UNDER REVIEW", venue: "Computer Speech & Language", title: "Advancing Urdu Toxicity Detection: Span Models and a Multimodal Audio Extension", authors: "F. Saleem, I. Arshad, et al." }
+    { id: "C1", status: "PUBLISHED", venue: "IEEE", link: "https://ieeexplore.ieee.org/document/11321422/", code: "https://github.com/inayatarshad/DRL-trust_x-drones", title: "TRUST-X: Real-Time Explainable Decision-Making Framework for Reinforcement Learning Based UAV Control", authors: "H. Akbar, I. Arshad, et al." },
+    { id: "C2", status: "PRESENTED", venue: "ICAAD 2026 · Konya, Türkiye", link: "https://www.researchgate.net/publication/415532766_LinguaParity_Do_Multilingual_LLMs_Provide_Equal_Access_to_Information_Across_Languages", title: "LinguaParity: Do Multilingual LLMs Provide Equal Access to Information Across Languages?", authors: "I. Arshad" },
+    { id: "J1", status: "UNDER REVIEW", venue: "Language Resources and Evaluation", link: "https://arxiv.org/abs/2603.05057", title: "MUTEX: Multilingual Transformers and CRF for Urdu Toxic Span Detection", authors: "I. Arshad, et al." },
+    { id: "J2", status: "UNDER REVIEW", venue: "Computer Speech & Language", link: "https://www.researchgate.net/publication/414885823_Advancing_Urdu_Toxicity_Detection_Improved_Span_Models_and_a_Multimodal_Audio_Extension", title: "Advancing Urdu Toxicity Detection: Span Models and a Multimodal Audio Extension", authors: "F. Saleem, I. Arshad, et al." }
   ],
 
   experience: [
-    { when: "2026 —", role: "AI/ML Engineer, Earth Observation & Geoinformatics", org: "Space Systems Ltd · Manchester, UK (remote)", pts: ["Satellite imagery pipelines for 60 sites; 37,000+ labelled images in leakage-free splits", "Edge deployment on Jetson Nano / AGX Orin"] },
-    { when: "2025 —", role: "Head of Applied AI (promoted April 2026)", org: "TechGIS · Islamabad", pts: ["Lead a 30-person applied AI department", "Built VYBERO, a real-time voice agent writing into PostgreSQL", "LLM usage analysis: Urdu calls cost more tokens than English"] },
-    { when: "2025 — 26", role: "AI & ML Research Assistant", org: "PIEAS AI Center, Data Science Lab", pts: ["Led data collection and annotation for URTOX", "Reproducible multimodal NLP workflows (MUTEX-M)"] },
-    { when: "2025", role: "AI/ML Engineering Intern", org: "SIBER KOZA, NASTP · AI & Big Data Analytics", pts: ["Anomaly detection on aircraft engine sensors: 92% accuracy", "FFT-based Transformers: 40% less compute"] },
-    { when: "2025 — 26", role: "Teaching Assistant & Lab Engineer", org: "PIEAS", pts: ["Information Storage and Retrieval; Intro to AI; Signal & Image Processing"] },
-    { when: "2023", role: "AI Data Engineer Intern", org: "Naeco Blue GmbH · Germany (remote)", pts: ["Prophet forecasting over Copernicus ERA5 rasters + air-quality series", "LangChain document extraction: ~60% less manual work"] }
+    { when: "2026 —", role: "AI/ML Engineer, Earth Observation & Geoinformatics", org: "Space Systems Ltd · Manchester, UK (remote)", url: "https://spacesystems.uk", pts: ["Satellite imagery pipelines for 60 sites; 37,000+ labelled images in leakage-free splits", "Edge deployment on Jetson Nano / AGX Orin"] },
+    { when: "2025 —", role: "Head of Applied AI (promoted April 2026)", org: "TechGIS · Islamabad", url: "https://www.tech-gis.com/about", pts: ["Lead a 30-person applied AI department", "Built VYBERO, a real-time voice agent writing into PostgreSQL", "LLM usage analysis: Urdu calls cost more tokens than English"] },
+    { when: "2025 — 26", role: "AI & ML Research Assistant", org: "PIEAS AI Center, Data Science Lab", url: "https://www.pieas.edu.pk", pts: ["Led data collection and annotation for URTOX", "Reproducible multimodal NLP workflows (MUTEX-M)"] },
+    { when: "2025", role: "AI/ML Engineering Intern", org: "SIBER KOZA, NASTP · AI & Big Data Analytics", url: "https://nastp.gov.pk", pts: ["Anomaly detection on aircraft engine sensors: 92% accuracy", "FFT-based Transformers: 40% less compute"] },
+    { when: "2025 — 26", role: "Teaching Assistant & Lab Engineer", org: "PIEAS", url: "https://www.pieas.edu.pk", pts: ["Information Storage and Retrieval; Intro to AI; Signal & Image Processing"] },
+    { when: "2023", role: "AI Data Engineer Intern", org: "Naeco Blue GmbH · Germany (remote)", url: "https://www.naeco.blue", pts: ["Prophet forecasting over Copernicus ERA5 rasters + air-quality series", "LangChain document extraction: ~60% less manual work"] }
   ],
 
   education: {
-    degree: "BS Computer and Information Sciences", school: "Pakistan Institute of Engineering and Applied Sciences (PIEAS)", when: "2022 — 2026",
+    degree: "BS Computer and Information Sciences", school: "Pakistan Institute of Engineering and Applied Sciences (PIEAS)", url: "https://www.pieas.edu.pk", when: "2022 — 2026",
     grade: "3.72 / 4.00 (93%) · Certificate of Merit",
     thesis: "Linguistic Data Modeling for Low-Resource Contexts: Extending Urdu Toxic Span Detection into the Multimodal Domain",
     courses: [["Database Systems", "A-"], ["Information Storage & Retrieval", "A-"], ["Parallel & Distributed Processing", "A-"], ["Probability & Statistics", "A"], ["Fundamentals of ML", "A-"], ["Analysis of Algorithms", "A-"], ["Numerical Methods", "A"], ["Software Engineering", "A+"], ["Final-Year Thesis", "A"]]
@@ -131,12 +141,13 @@ window.PORTFOLIO = {
   beyond: {
     writing: [
       ["From Archives to Training Sets: The Real Cost of the Destruction of Books", "Paradigm Shift", "https://www.paradigmshift.com.pk/destruction-of-books/"],
-      ["Why Synthetic Urdu Speech Needs a Reality Check", "Scientia", "https://scientiamag.org/why-synthetic-urdu-speech-needs-a-reality-check/"]
+      ["Why Synthetic Urdu Speech Needs a Reality Check", "Scientia", "https://scientiamag.org/why-synthetic-urdu-speech-needs-a-reality-check/"],
+      ["An AI Did That: REA and the October 2026 Reverse-Engineering Wave", "Paradigm Shift", "https://www.paradigmshift.com.pk/rea/"]
     ],
-    events: ["Junction 2026 · Espoo, Finland", "ICAAD 2026 · Selçuk University, Türkiye", "ICET 2025 · 20th IEEE Conference, Peshawar", "KAUST workshop · Distributed Training of Large Models", "KAIST EE Visit Camp · fully sponsored, Daejeon"],
+    events: ["Junction 2026 · Espoo, Finland", "ICAAD 2026 · Selçuk University, Türkiye", "ICET 2025 · 20th IEEE Conference, Peshawar", ["KAUST workshop · Distributed Training of Large Models", "https://drive.google.com/file/d/1dckIjxXmMefYCFTgO3BKWAiMXGvmjSFC/view?usp=sharing"], ["KAIST EE Visit Camp · fully sponsored, Daejeon", "https://drive.google.com/file/d/18vZL2Df6LXk1tbuNV9kqdGcNr0nj5OFl/view?usp=sharing"]],
     awards: ["National Talent Recognition Award, Prime Minister's House", "Ranked 7th nationwide · ICAP Outstanding Performance", "Gold Medal, SSC", "Certificate of Appreciation, AI Community of Pakistan"],
     languages: [["Urdu", "native"], ["Punjabi", "native"], ["English", "C1–C2 · IELTS 8.0"], ["Spanish", "A1–A2"]],
-    certs: ["NLP · Stanford / DeepLearning.AI", "Data Science · Johns Hopkins", "Ethical AI · University of Cambridge", "Mathematics for ML · Imperial College London"],
+    certs: ["NLP · Stanford / DeepLearning.AI", "Data Science · Johns Hopkins", "Ethical AI · University of Cambridge", "Mathematics for ML · Imperial College London", ["All certificates and credentials", "https://drive.google.com/file/d/1DLSmwaLzzj71KGKI7cA-4Y3F8Q2_OzO5/view?usp=sharing"]],
     volunteering: ["Rotary Club, Area Fellowship Coordinator", "IEEE Women in Engineering, Coordinator", "PIEAS Blood Donors Society, Vice President"]
   }
 };
